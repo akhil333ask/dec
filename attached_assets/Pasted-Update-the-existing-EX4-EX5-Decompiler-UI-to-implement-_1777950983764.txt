@@ -1,0 +1,45 @@
+Update the existing EX4/EX5 Decompiler UI to implement a realistic, multi-stage loading sequence using React state management. 
+
+**1. Initial "Cold" State:**
+* On first load, the app must look completely blank and awaiting input. 
+* The Hex Editor, System Terminal, File Structure, and Heuristic Analysis panels must be completely empty. 
+* In the center main view, display a prominent, tactical-looking "Upload Target Binary" drag-and-drop zone or button. 
+
+**2. The Upload Event & Global State:**
+* When a user uploads a file (e.g., "gold_holygrail.ex4"), capture the `filename`. 
+* Remove the upload zone.
+* Use the `filename` string to generate a simple deterministic seed. This seed will ensure that the Hex bytes, Heuristic percentages, and file tree structure look completely different for "file_A.ex4" versus "file_B.ex4", but remain stable and do not fluctuate wildly once generated.
+
+**3. The Loading Timeline (1-2 Minutes Total Duration):**
+Implement a staggered, realistic timeline using `setTimeout` and `setInterval`.
+
+* **Phase 1: System Terminal (Starts immediately upon upload):**
+  * The terminal should immediately print: `[SYS] INITIALIZING CORE ENGINE... TARGET: {filename}`
+  * Create a large array of highly technical mock log messages specific to MQL and cybersecurity (e.g., "Parsing PE Header...", "Validating MetaQuotes Magic Number...", "Unpacking EX4 protection wrapper...", "Bypassing anti-debug trap...", "Reconstructing Abstract Syntax Tree (AST) for OnInit()", "Mapping OrderSend() opcodes...").
+  * Push a new log line to the terminal every 500ms to 2500ms (randomized intervals) so it looks like it's genuinely processing. Auto-scroll to the bottom.
+
+* **Phase 2: File Structure (Starts at 15 seconds):**
+  * Do not show the whole tree at once. 
+  * First, render the root folder named after `{filename}_unpacked`.
+  * Every few seconds, dynamically add a new realistic child node based on typical EA structures. Sequence it like this: 
+    * `+ experts\`
+    * `  - {filename}_source.mq4`
+    * `+ Includes\`
+    * `  - stdlib.ex4`
+    * `  - stderror.mqh`
+    * `+ images\`
+  * Make the folder icons light up briefly as they are "extracted."
+
+* **Phase 3: Hex Editor (Starts at 30 seconds):**
+  * Slowly populate the hex grid. Start by streaming in the first few rows (the MZ header / MetaQuotes signature).
+  * Stream the rest of the hex block chunk by chunk over the next 45 seconds. Generate the hex values using the seed from the filename so it looks unique.
+
+* **Phase 4: Heuristic Analysis (Starts at 45 seconds):**
+  * Calculate fixed, realistic percentages based on the file seed (e.g., Obfuscation: 82%, API Exposure: 41%, Code Complexity: 90%). 
+  * Animate the progress bars filling up smoothly from 0% to their fixed target over a 10-second duration. Do not make them fluctuate up and down; it should look like a finalized scan result.
+
+**4. Global Styling & Scrollbars:**
+* Update global CSS to override default browser scrollbars.
+* They must be ultra-thin, blocky, and match the tactical neon aesthetic. 
+* Use `::-webkit-scrollbar` with a width of `4px`.
+* Set the thumb track to a subtle `cyan-400` or `green-500` glow that matches your accent colors, with a dark `gray-900` background track.

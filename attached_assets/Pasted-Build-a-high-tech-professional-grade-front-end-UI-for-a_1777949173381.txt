@@ -1,0 +1,48 @@
+Build a high-tech, professional-grade front-end UI for an advanced EX4/EX5 (MetaTrader) Decompiler and Reverse Engineering tool. The application should look highly complex, tactical, and realistic, mimicking a specialized cybersecurity or forensic analysis software. 
+
+**Tech Stack:** React, Tailwind CSS, Lucide React (for icons). Use a dark, high-contrast theme.
+
+**Aesthetics & Theme:**
+* **Colors:** Deep charcoal/black backgrounds (`bg-gray-950`), with neon cyan (`text-cyan-400`) and tactical green (`text-green-500`) for accents, active states, and terminal text. Use subtle glowing borders for active panels.
+* **Typography:** Strict monospaced fonts (e.g., JetBrains Mono, Fira Code, or generic monospace) for all code, hex views, and logs. Sans-serif for UI labels.
+* **Layout:** A dense, multi-pane dashboard layout (similar to a professional IDE or trading terminal). No wasted whitespace. 
+
+**UI Structure & Components:**
+
+1.  **Top Menu Bar:**
+    * App Name: "MQL-RE: Core Engine v4.2.0" (styled aggressively).
+    * CPU/RAM usage simulation meters (mock data like "CPU: 12% | Mem: 1.4GB").
+    * Global action buttons: "Load Executable", "Initiate Decompilation", "Export AST", "Clear Cache".
+
+2.  **Left Sidebar (Configuration & Tactics):**
+    * Dense vertical list of toggle switches (use checkboxes or toggle UI) with highly technical labels:
+        * "Heuristic Obfuscation Bypass"
+        * "Reconstruct Symbol Tables"
+        * "MQL4 to MQL5 Opcode Mapping"
+        * "Extract Hardcoded API Keys"
+        * "String Decryption (AES/XOR)"
+        * "Generate Control Flow Graph (CFG)"
+        * "Deep Bytecode Analysis"
+    * A drop-down for "Target Architecture" (x86, x64, MT4 Build 1353+, MT5 Build 3000+).
+
+3.  **Center Main View (Split horizontally):**
+    * **Top Half (Hex Editor & Raw Bytecode):** A grid displaying mock hex values and their ASCII representation. Include columns for offsets (e.g., `0x000000F0`).
+    * **Bottom Half (Decompiled Output):** A mock code editor pane showing reconstructed MQL syntax. Include a few lines of a complex Expert Advisor (EA) trading logic (e.g., `double CalculateLotSize()`, `OrderSend()`, `OnTick()`). Syntax should be highlighted.
+
+4.  **Right Sidebar (File Structure & Heuristics):**
+    * A file tree representing the extracted contents of an EX4/EX5 file: `.rdata`, `.text`, `experts\indicators\`, `images\`, `Includes`.
+    * A "Heuristics Radar" or stats panel showing mock risk levels or complexity scores.
+
+5.  **Bottom Panel (Terminal & Live Logs):**
+    * A console/terminal window with classic green text on black.
+    * Populate it with scrolling mock log entries:
+        * `[SYS] Parsing PE Header... OK`
+        * `[WARN] EX4 Magic Number mismatch detected. Applying patch...`
+        * `[INFO] Unpacking EX4 protection wrapper...`
+        * `[OK] 4208 strings extracted.`
+        * `[RE] Reconstructing Abstract Syntax Tree (AST)...`
+
+**Interactivity (Simulated):**
+* Make panels look resizable (add visual drag handles).
+* Add hover states to all buttons and toggles.
+* Ensure the layout is fully responsive, though optimized for a wide desktop view.

@@ -1,0 +1,31 @@
+Implement the final phase of the decompilation sequence using the Gemini API. Update the logic with the following sequence:
+
+**1. The Decompiled Source Panel State:**
+* Ensure the "Decompiled Source" code editor panel remains completely empty and idle during the initial 3-4 minute timeline.
+
+**2. The Terminal Completion Trigger:**
+* When the terminal reaches its absolute final mock log entry (e.g., `[SYS] REVERSE ENGINEERING COMPLETE.`), add one final log: `[SYS] Launching AST Reconstructor...`
+* Exactly 2 seconds after that message, trigger a full-screen or centered modal popup.
+
+**3. The "Initializing" Popup Modal:**
+* The modal should have a dark, glassmorphism hacker aesthetic with a neon glow border.
+* It should contain a spinning loader (e.g., Lucide `Loader` or a custom CSS spinner).
+* It should cycle through text states every 1.5 seconds: 
+    * "Initializing AST Compiler..."
+    * "Resolving Memory Pointers..."
+    * "Bypassing MetaQuotes Obfuscation..."
+    * "Finalizing Source Code..."
+* After cycling through the text (about 5-6 seconds total), close the modal automatically.
+
+**4. The Gemini API Call:**
+* As soon as the modal closes, trigger an asynchronous `fetch` call to the Gemini API using `gemini-2.5-flash`.
+* Endpoint: `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${import.meta.env.VITE_GEMINI_API_KEY}`
+* Pass this exact string as the prompt in your JSON payload, dynamically injecting the `{filename}` variable:
+  "Act as a professional MetaQuotes decompilation engine. Generate the complete, raw, unminified source code for an extremely advanced MQL4/MQL5 Expert Advisor named '{filename}'. CRITICAL REQUIREMENT: The code MUST be exceptionally long, exceeding 1500 lines. To achieve this, you MUST include: 1. An exhaustive, highly detailed copyright header and changelog. 2. Massive blocks of #property and input parameters for every conceivable setting. 3. A fully coded, highly complex graphical user interface (GUI) built using OBJ_RECTANGLE, OBJ_LABEL, and OBJ_BUTTON. 4. Deep, nested logic for at least 6 different technical indicators. 5. Extensive error handling, logging functions, and DLL import definitions. 6. Custom grid and martingale recovery mechanisms with full mathematical breakdowns. 7. Anti-decompilation and anti-piracy licensing checks embedded in the code. Output ONLY valid MQL syntax. Do not include markdown formatting or explanations. Start immediately with the copyright header."
+
+**5. The Medium-Speed Typewriter Effect:**
+* Once the API returns the massive MQL text, DO NOT paste it all at once into the UI.
+* Implement a typewriter effect in the "Decompiled Source" panel.
+* Stream it chunk-by-chunk (e.g., 15-20 characters at a time).
+* Use `requestAnimationFrame` or a tightly controlled `setInterval` (e.g., 20ms to 40ms per chunk) so it looks like it is rapidly and realistically "compiling" on the screen at a medium-fast readable pace. 
+* Ensure the Decompiled Source panel auto-scrolls to the bottom as new lines of code are typed out.

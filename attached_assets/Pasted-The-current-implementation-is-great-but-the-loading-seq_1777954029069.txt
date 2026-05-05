@@ -1,0 +1,20 @@
+The current implementation is great, but the loading sequence feels too scripted and fast. I need you to update the simulation logic to feel like a heavy, realistic, and time-consuming reverse-engineering process. Implement the following refinements to the existing components:
+
+**1. Realistic System Terminal Pacing & Volume:**
+*   **Expand the Log List:** Increase the array of mock log messages to at least 150+ unique strings so it doesn't run out quickly. Include deep technical MQL terms (e.g., "Analyzing Virtual Machine opcodes", "Brute-forcing AES block...", "Reconstructing vtable...", "Mapping external DLL calls to kernel32.dll").
+*   **Non-Linear Pauses:** Do not use a simple random interval for terminal messages. Implement a weighted delay function. 
+    *   80% of messages should stream fast (100ms - 600ms).
+    *   20% of messages should trigger a "long pause" (3000ms - 8000ms) to simulate heavy computation (like decrypting payloads or AST reconstruction).
+    *   During a long pause, the terminal should print something like `[SYS] Calculating branch probabilities...` and wait before printing `[OK] Done.`
+
+**2. File Structure "Working" State:**
+*   When the `{filename}_source.mq4` (or similar main source file) is generated and added to the file tree under `experts\`, it should not just sit there statically.
+*   Update the file tree node component: Next to this specific file's name, add a small, spinning loading icon (use `Loader2` or `RefreshCw` from Lucide React with the `animate-spin` Tailwind class) and the text `[working...]` in a subtle neon color (e.g., `text-yellow-500` or `text-cyan-500` at a smaller text size). 
+*   This "working" state should persist for a long time (e.g., 2+ minutes) while the terminal is still scrolling, simulating that the source code is actively being reconstructed.
+
+**3. Hex Editor Auto-Scroll & Extended Generation:**
+*   **Auto-Scroll:** Currently, new hex rows generate out of view at the bottom. Implement an auto-scroll mechanism. Use a `useRef` attached to an empty `<div>` at the very bottom of the hex row list, and trigger `bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })` inside a `useEffect` every time the hex data array updates.
+*   **Extended Timing:** The hex generation should take much longer. Stream the chunks in slowly over 2 to 3 minutes, ensuring the user watches the scrollbar move down as the data is "decrypted" in real-time.
+
+**4. Overall Timeline Extension:**
+*   Stretch the entire global timeline. The UI should not feel "finished" for at least 3 to 4 minutes after the initial file upload. Let the terminal and hex editor run continuously for this duration.
